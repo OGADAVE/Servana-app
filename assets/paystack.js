@@ -10,7 +10,7 @@
 import { auth } from "./firebase.js";
 
 // Public key (safe in the browser). Replace with your pk_live_… before launch.
-export const PAYSTACK_PUBLIC_KEY = "pk_test_YOUR_PUBLIC_KEY_HERE";
+export const PAYSTACK_PUBLIC_KEY = "pk_live_c0bb2c4de3b56e0c912798e08406a88672a17260";
 
 const MAX_BOOKINGS_PER_PAYMENT = 40;
 

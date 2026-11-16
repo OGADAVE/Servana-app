@@ -332,13 +332,17 @@
       <button class="modal-close" id="closeCommModal" aria-label="Close"><svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="modal-form">
-      <div id="commBody"></div>
-      <div class="field"><label for="commReceipt">Payment receipt (photo or screenshot) *</label><input type="file" id="commReceipt" accept="image/*"></div>
-      <button class="btn btn-primary btn-block" id="commSubmitBtn">
-        <span class="btn-text">I've paid — submit receipt</span>
-        <span class="btn-spin-wrap"><div class="btn-spin"></div></span>
-      </button>
-      <button class="btn btn-secondary btn-block" id="commOnlineBtn" style="display:none;margin-top:8px">Pay online with card instead</button>
+      <div id="commAmount"></div>
+      <button class="btn btn-primary btn-block" id="commOnlineBtn" style="display:none">Pay online now (card, transfer or USSD)</button>
+      <div id="commOr" style="display:none;text-align:center;font-size:12px;color:var(--text-3);margin:14px 0 4px">— or pay by bank transfer —</div>
+      <div id="commTransfer">
+        <div id="commBody"></div>
+        <div class="field"><label for="commReceipt">Payment receipt (photo or screenshot) *</label><input type="file" id="commReceipt" accept="image/*"></div>
+        <button class="btn btn-primary btn-block" id="commSubmitBtn">
+          <span class="btn-text">I've paid — submit receipt</span>
+          <span class="btn-spin-wrap"><div class="btn-spin"></div></span>
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -1154,9 +1158,11 @@ function openCommModal(batchBookings) {
   const amount = commBatch.reduce((s, b) => s + Number(b.commissionAmount), 0);
   const acct = platformCfg.commissionAccount || {};
   const ready = !!(acct.bankName && acct.accountNumber && acct.accountName);
-  $("commBody").innerHTML = ready ? `
+  const online = paystackConfigured();
+  $("commAmount").innerHTML = `
     <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">Amount to pay</div>
-    <div style="font-family:'Orbitron',sans-serif;font-size:26px;font-weight:700;color:var(--danger);margin-bottom:14px">${formatNGN(amount)}</div>
+    <div style="font-family:'Orbitron',sans-serif;font-size:26px;font-weight:700;color:var(--danger);margin-bottom:14px">${formatNGN(amount)}</div>`;
+  $("commBody").innerHTML = ready ? `
     <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;font-size:13px;line-height:1.8">
       <div><span style="color:var(--text-3)">Bank:</span> <strong>${esc(acct.bankName)}</strong></div>
       <div><span style="color:var(--text-3)">Account number:</span> <strong style="font-size:16px;letter-spacing:1px">${esc(acct.accountNumber)}</strong></div>
@@ -1164,10 +1170,13 @@ function openCommModal(batchBookings) {
       <div><span style="color:var(--text-3)">Narration / reference:</span> <strong style="color:var(--accent)">${esc(commReference())}</strong></div>
     </div>
     <p style="font-size:12px;color:var(--text-3);margin:10px 0 0">Transfer exactly ${formatNGN(amount)} and put the reference above in the narration. Then upload your receipt below.</p>`
-  : `<p style="font-size:13px;color:var(--text-2)">Servana's payment account isn't set up yet. Please contact support to settle your commission.</p>`;
+  : (online ? "" : `<p style="font-size:13px;color:var(--text-2)">Servana's payment account isn't set up yet. Please contact support to settle your commission.</p>`);
+  // With Paystack on, online is the main option (it clears automatically); the bank transfer stays as a fallback.
+  $("commTransfer").style.display = ready || !online ? "" : "none";
+  $("commOr").style.display = online && ready ? "" : "none";
   $("commSubmitBtn").disabled = !ready;
   $("commReceipt").value = "";
-  $("commOnlineBtn").style.display = paystackConfigured() ? "" : "none";
+  $("commOnlineBtn").style.display = online ? "" : "none";
   $("commModal").classList.add("active");
 }
 const closeCommModal = () => $("commModal").classList.remove("active");
@@ -1206,6 +1215,7 @@ async function payCommission(pending) {
   try {
     const { paid } = await payCommissionOnline({ email: currentUser.email, bookings: pending });
     toast(`Commission of ${formatNGN(paid)} paid! 🎉`, "success");
+    try { const fresh = await getDoc(doc(db, "providers", currentUser.uid)); provData = { ...provData, ...fresh.data() }; } catch (_) {}
     await loadBookings();
   } catch (e) {
     if (!e.cancelled) { console.error("[Provider] payCommission:", e); toast(e.message || "Payment failed.", "error", 6000); }

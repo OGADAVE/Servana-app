@@ -57,7 +57,9 @@ async function settleCommission(reference, uid) {
     if ((await t.get(payRef)).exists) return { ok: true, already: true };   // lost a race: already settled
 
     const refs  = ids.map(id => db.collection("bookings").doc(id));
+    const provRef = db.collection("providers").doc(meta.providerId);
     const snaps = await t.getAll(...refs);
+    const provSnap = await t.get(provRef);              // all reads happen before any write
     let sum = 0;
     for (const s of snaps) {
       const b = s.data();
@@ -75,6 +77,9 @@ async function settleCommission(reference, uid) {
     snaps.forEach(s => t.update(s.ref, {
       commissionStatus: "paid", commissionPaidAt: now, commissionPaymentRef: reference, updatedAt: now
     }));
+    // commissionDue is the public amount the rules use to block providers from new bookings.
+    const newDue = Math.max(0, (Number(provSnap.data()?.commissionDue) || 0) - sum);
+    t.set(provRef, { commissionDue: newDue, updatedAt: now }, { merge: true });
     t.set(payRef, {
       providerId: meta.providerId, amount: sum, bookingIds: ids,
       paystackId: tx.id || null, createdAt: now
