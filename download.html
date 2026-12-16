@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#1a237e"/>
+  <title>Get the Servana app — Android</title>
+  <meta name="description" content="Download the Servana app for Android: find trusted local service providers or offer your own services."/>
+  <meta property="og:title" content="Get the Servana app"/>
+  <meta property="og:description" content="Find trusted local service providers, or offer your own. Download for Android."/>
+  <meta property="og:image" content="https://servana.top/assets/images/logo.png"/>
+  <meta property="og:url" content="https://servana.top/download"/>
+  <link rel="canonical" href="https://servana.top/download"/>
+  <link rel="icon" href="./assets/images/icon-192.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--brand:#1a237e;--brand-deep:#0d1252;--accent:#6c3ce2;--gold:#ffd60a;--bg:#070b2e;--card:#101755;--card2:#0c1243;
+          --border:#252d78;--text:#eef0ff;--muted:#a9afd6;--ok:#16a34a;--warn:#f59e0b;--r:16px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:#9ab0ff}
+    .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+    header.top{position:sticky;top:0;z-index:10;background:rgba(7,11,46,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:Orbitron,sans-serif;font-weight:700;letter-spacing:1px}
+    .brand img{width:32px;height:32px;border-radius:8px;object-fit:cover}
+    .nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+    .nav a:hover{color:#fff}
+
+    .hero{background:linear-gradient(130deg,var(--brand-deep),var(--brand) 55%,var(--accent));padding:48px 0 56px;text-align:center}
+    .badge{display:inline-block;font-size:12px;color:var(--gold);background:#ffd60a1f;border:1px solid #ffd60a38;padding:4px 14px;border-radius:20px;margin-bottom:14px}
+    h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:0 0 10px}
+    .hero p{margin:0 auto;max-width:520px;color:#dfe3ff;font-size:16px}
+
+    .dl-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;margin:-32px auto 0;max-width:560px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:14px;padding:15px 28px;cursor:pointer;text-decoration:none;width:100%;max-width:340px}
+    .btn-primary{background:linear-gradient(90deg,var(--brand),var(--accent));color:#fff}
+    .btn-primary:hover{filter:brightness(1.1)}
+    .btn[aria-disabled="true"]{background:#2b3388;color:#aab2e6;cursor:not-allowed;filter:none}
+    .meta{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+    .meta b{color:var(--text)}
+    .note{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+    .sha{margin-top:12px;font-size:11.5px;color:var(--muted);word-break:break-all}
+    .sha code{display:block;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-top:6px;color:#cfd5ff;font-size:11px}
+    .linkbtn{background:none;border:0;color:#9ab0ff;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;padding:0;margin-top:6px}
+
+    section{padding:36px 0 4px}
+    h2{font-size:22px;margin:0 0 6px}
+    .sub{color:var(--muted);margin:0 0 16px;font-size:14.5px}
+    .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+    .steps li{counter-increment:s;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px 14px 56px;position:relative}
+    .steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;font-weight:700;font-size:14px}
+    .steps b{color:#fff}
+    .steps small{display:block;color:var(--muted);margin-top:2px;font-size:13px}
+
+    .cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+    .card h3{margin:0 0 6px;font-size:16px}
+    .card p,.card li{color:var(--muted);font-size:14px;margin:0 0 8px}
+    .card ol{padding-left:18px;margin:6px 0 0}
+    .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 10px;border-radius:12px;margin-bottom:8px}
+    .pill.soon{background:#f59e0b22;color:var(--warn);border:1px solid #f59e0b55}
+    .pill.live{background:#16a34a22;color:#4ade80;border:1px solid #16a34a55}
+
+    details{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
+    summary{cursor:pointer;font-weight:600}
+    details p{color:var(--muted);margin:8px 0 0;font-size:14.5px}
+    .warnbox{background:#f59e0b14;border:1px solid #f59e0b55;border-radius:var(--r);padding:14px 16px;font-size:14px;color:#ffe3a3;margin-top:16px}
+    footer{margin-top:48px;border-top:1px solid var(--border);padding:24px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+    footer a{color:var(--muted);margin:0 8px}
+    .hidden{display:none!important}
+    .highlight{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r)}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="./index.html"><img src="./assets/images/logo.png" alt="" onerror="this.style.display='none'"/>SERVANA</a>
+  <nav class="nav"><a href="./index.html">Website</a><a href="./support.html">Support</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="badge">Android app · Beta</span>
+  <h1>Get the Servana app</h1>
+  <p>Find trusted local professionals, or offer your own services. Book, chat and get notified on your phone.</p>
+</div></div>
+
+<div class="wrap">
+
+  <!-- ───────────── Android download ───────────── -->
+  <div class="dl-card" id="androidCard">
+    <a class="btn btn-primary" id="dlBtn" href="#" aria-disabled="true">⬇ Download for Android</a>
+    <div class="meta" id="meta">
+      <span>Version <b id="mVersion">—</b></span><span><b id="mSize">—</b></span><span>Android 8 or newer</span><span>Updated <b id="mDate">—</b></span>
+    </div>
+    <p class="note" id="soonNote">The Android download isn't ready yet. Check back soon, or use the website app below in the meantime.</p>
+    <div class="sha hidden" id="shaBox">
+      Checksum (SHA-256), to confirm the file is genuine:
+      <code id="shaVal"></code>
+      <button class="linkbtn" id="copySha" type="button">Copy checksum</button>
+    </div>
+    <p class="note hidden" id="desktopTip">You're on a computer: open <b>servana.top/download</b> on your Android phone to install.</p>
+  </div>
+
+  <!-- ───────────── How to install ───────────── -->
+  <section id="install">
+    <h2>How to install on Android</h2>
+    <p class="sub">Takes about a minute. Android shows a few warnings for apps that don't come from the Play Store. They are normal, and this is how you get past them.</p>
+    <ol class="steps">
+      <li><b>Tap “Download for Android”</b> above and wait for the file to finish.<small>If Chrome says “this type of file can harm your device”, choose <b>Download anyway</b>.</small></li>
+      <li><b>Open the downloaded file</b> (from the notification, or Files → Downloads).<small>If your phone says installs from this source are blocked, tap <b>Settings</b> and switch on <b>Allow from this source</b> for Chrome (or your browser), then go back.</small></li>
+      <li><b>Tap Install.</b><small>If Google Play Protect shows “App not scanned” or “Unrecognised app”, tap <b>More details</b>, then <b>Install anyway</b>.</small></li>
+      <li><b>Open Servana</b> and sign in or create your account.<small>Allow notifications when asked, so you hear about bookings and messages.</small></li>
+    </ol>
+    <div class="warnbox">🔒 <b>Only install Servana from servana.top.</b> If someone sends you the app from anywhere else, don't install it. Servana never asks for your password or bank PIN outside the app.</div>
+  </section>
+
+  <!-- ───────────── Other ways ───────────── -->
+  <section id="other">
+    <h2>iPhone, or no download at all</h2>
+    <p class="sub">The Servana website works like an app on any phone, and it's the same account.</p>
+    <div class="cards">
+      <div class="card" id="iosCard">
+        <span class="pill soon">COMING SOON</span>
+        <h3>iPhone app</h3>
+        <p>The App Store version is being prepared. Until then, add Servana to your Home Screen:</p>
+        <ol>
+          <li>Open <b>servana.top</b> in <b>Safari</b></li>
+          <li>Tap the <b>Share</b> button</li>
+          <li>Tap <b>Add to Home Screen</b></li>
+        </ol>
+      </div>
+      <div class="card">
+        <span class="pill live">AVAILABLE NOW</span>
+        <h3>Android: install from Chrome</h3>
+        <p>Prefer not to install an APK file? Add the website as an app:</p>
+        <ol>
+          <li>Open <b>servana.top</b> in <b>Chrome</b></li>
+          <li>Tap the <b>⋮</b> menu</li>
+          <li>Tap <b>Add to Home screen</b> (or <b>Install app</b>)</li>
+        </ol>
+      </div>
+      <div class="card">
+        <span class="pill soon">COMING SOON</span>
+        <h3>Google Play</h3>
+        <p>We're also publishing on Google Play. When it's live you'll get automatic updates there.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── FAQ ───────────── -->
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>Why does my phone show a warning?</summary>
+      <p>Android warns about any app installed from outside the Play Store, even safe ones. Our app is signed, and the checksum above lets you confirm the file is exactly what we published.</p></details>
+    <details><summary>Is it safe? What does the app access?</summary>
+      <p>Servana asks to send notifications and to read photos <b>only</b> when you choose to upload one (profile picture, portfolio or a payment receipt). It doesn't use your camera, microphone, contacts or GPS. Read our <a href="./privacy.html">Privacy Policy</a>.</p></details>
+    <details><summary>How do I get updates?</summary>
+      <p>Sideloaded apps don't update by themselves. We'll post new versions on this page. Open it now and then, download the latest file and install it over the old one. Your data stays safe because it lives in your account.</p></details>
+    <details><summary>The Play Store version is out. What now?</summary>
+      <p>Uninstall the version from this page, then install Servana from Google Play. Google signs its version differently, so the two can't update each other. Log in again and everything is there.</p></details>
+    <details><summary>How do I delete my account or my data?</summary>
+      <p>In the app: Profile → Delete Account. You'll find the full steps on <a href="./delete-account.html">this page</a>.</p></details>
+    <details><summary>Something isn't working</summary>
+      <p>Email <a href="mailto:hello@servana.top?subject=Servana%20app%20help">hello@servana.top</a> with your phone model, Android version and what happened, or visit <a href="./support.html">Support</a>.</p></details>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <div><a href="./terms.html">Terms</a><a href="./privacy.html">Privacy</a><a href="./support.html">Support</a><a href="./delete-account.html">Delete account</a></div>
+  <p>© 2026 Servana · Your personal service genie</p>
+</div></footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   THE ONLY PLACE YOU EDIT WHEN YOU PUBLISH A NEW ANDROID BUILD
+   ───────────────────────────────────────────────────────────────
+   apkUrl   : link to the .apk file. Leave "" until it is ready (the page then says "coming soon").
+              Example: "https://github.com/YOUR-USER/YOUR-REPO/releases/download/v1.0.0/servana-1.0.0.apk"
+              or, if you put the file in this site's /downloads folder: "/downloads/servana-1.0.0.apk"
+   version  : e.g. "1.0.0"
+   sizeMB   : file size shown to users, e.g. "62 MB"
+   updated  : e.g. "24 Nov 2026"
+   sha256   : paste the checksum (PowerShell: Get-FileHash .\servana-1.0.0.apk -Algorithm SHA256). Optional.
+   ═══════════════════════════════════════════════════════════════ */
+const APP = {
+  apkUrl:  "https://servana.top/downloads/servana.apk",
+  version: "1.0.0",
+  sizeMB:  "81.72 MB",
+  updated: "16 Dec 2026",
+  sha256:  "0D73FB81699EDCCE9F8E1E79C88832B58A1C6818633F2C656444E9AD0B874826"
+};
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const ua = navigator.userAgent || "";
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  // ── Download button state ──
+  const ready = /^(https:\/\/|\/)/.test(APP.apkUrl);
+  $("mVersion").textContent = APP.version || "—";
+  $("mSize").textContent    = APP.sizeMB || "";
+  $("mDate").textContent    = APP.updated || "—";
+  if (!APP.sizeMB) $("mSize").parentElement.classList.add("hidden");
+  if (!APP.updated) $("mDate").parentElement.classList.add("hidden");
+
+  if (ready) {
+    const btn = $("dlBtn");
+    btn.href = APP.apkUrl;
+    btn.setAttribute("download", "");
+    btn.setAttribute("rel", "noopener");
+    btn.removeAttribute("aria-disabled");
+    $("soonNote").classList.add("hidden");
+  } else {
+    $("dlBtn").addEventListener("click", e => e.preventDefault());
+    $("meta").classList.add("hidden");
+  }
+
+  if (/^[a-f0-9]{64}$/i.test(APP.sha256)) {
+    $("shaVal").textContent = APP.sha256.toLowerCase();
+    $("shaBox").classList.remove("hidden");
+    $("copySha").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(APP.sha256.toLowerCase()); $("copySha").textContent = "Copied ✓"; }
+      catch (_) { $("copySha").textContent = "Select and copy the text above"; }
+    });
+  }
+
+  // ── Tailor the page to the visitor ──
+  if (isIOS) {
+    // The APK can't be installed on iPhone: lead with what works.
+    $("androidCard").classList.add("hidden");
+    $("install").classList.add("hidden");
+    $("iosCard").classList.add("highlight");
+    document.querySelector(".hero p").textContent = "Servana works on your iPhone right now: add it to your Home Screen below. The App Store app is coming soon.";
+    document.querySelector(".badge").textContent = "📱 iPhone · Add to Home Screen";
+    $("other").scrollIntoView();
+  } else if (!isAndroid) {
+    $("desktopTip").classList.remove("hidden");
+  }
+})();
+</script>
+</body>
+</html>
