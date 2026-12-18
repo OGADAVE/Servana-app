@@ -47,7 +47,13 @@ export async function deleteMyAccount(user) {
     }
   } catch (e) { console.warn("[Account] provider data:", e.message); }
 
-  // 3) Profile document, then the login itself.
+  // 3) Phones registered for push notifications (subcollections are not deleted with their parent).
+  try {
+    const devices = await getDocs(collection(db, "users", uid, "devices"));
+    await Promise.allSettled(devices.docs.map(d => deleteDoc(d.ref)));
+  } catch (e) { console.warn("[Account] devices:", e.message); }
+
+  // 4) Profile document, then the login itself.
   await deleteDoc(doc(db, "users", uid)).catch(e => console.warn("[Account] user doc:", e.message));
   await deleteUser(user);
 }
